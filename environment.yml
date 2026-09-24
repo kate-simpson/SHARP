@@ -1,0 +1,15 @@
+# Conda environment for SHARP. From the root of a clone:
+#
+#   conda env create -f environment.yml
+#   conda activate sharp
+#
+# The same as the protocol's install (a Python 3.11 environment, then
+# `pip install .`), with the optional Parquet support included.
+name: sharp
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - ".[parquet]"

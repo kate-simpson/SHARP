@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# The import name is `sharp`. The distribution is `sharp-registration` because
+# an unrelated package already holds the name `sharp` on PyPI.
+name = "sharp-registration"
+version = "1.0.0"
+description = "SHARP (single-cell H&E alignment with RNA profiles): landmark-free registration of post-assay H&E to imaging-based spatial transcriptomics (CosMx, Xenium) and nucleus-to-cell matching."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Katherine Simpson", email = "katherine.simpson@northwestern.edu" }]
+keywords = ["cosmx", "xenium", "spatial transcriptomics", "registration", "histology", "h&e", "hovernext", "nucleus matching"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-image",
+    "tifffile",
+    # tifffile hands compressed tiles to imagecodecs. Hamamatsu .ndpi and
+    # Aperio .svs store JPEG (or JPEG 2000) tiles, so without it those files
+    # open but fail on read.
+    "imagecodecs",
+    # zarr 3 moved ZipStore out of the top-level namespace. Hover-Next's
+    # post_process imports `zarr.ZipStore`, so installing this package
+    # alongside it must not drag the environment onto zarr 3.
+    "zarr<3",
+    "matplotlib",
+    # The registration backend. sharp imports it lazily, so confirm it with
+    # `python -c "import ants"` after installing. The floor matters: 0.6.2+
+    # caps numpy below 2.4, and without it a resolver chasing the newest numpy
+    # silently falls back to an older antspyx (or, on Python 3.13, tries to
+    # compile ITK from source) instead of choosing a compatible numpy.
+    "antspyx>=0.6.3",
+]
+
+[project.optional-dependencies]
+parquet = ["pyarrow"]
+# psutil lets the bounded-memory regression test measure peak RSS on any OS;
+# without it that one test skips (resource.getrusage is Unix-only).
+dev = ["pytest", "psutil", "pyarrow"]
+
+[project.urls]
+Homepage = "https://github.com/dulailab/SHARP"
+Issues = "https://github.com/dulailab/SHARP/issues"
+
+[tool.setuptools.packages.find]
+include = ["sharp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

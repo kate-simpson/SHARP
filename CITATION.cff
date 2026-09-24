@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  If you use SHARP, please cite the STAR Protocols article below, and the
+  archived software version you used.
+title: "SHARP (Single-cell H&E Alignment with RNA Profiles)"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/dulailab/SHARP"
+abstract: >-
+  Landmark-free registration of a post-assay H&E section onto the nuclear
+  stain of an imaging-based spatial transcriptomics run from the same section
+  (Bruker CosMx or 10x Genomics Xenium), and assignment of each H&E-detected
+  nucleus to the profiled cell whose segmentation contains it.
+keywords:
+  - spatial transcriptomics
+  - image registration
+  - histology
+  - H&E
+  - CosMx
+  - Xenium
+authors:
+  - family-names: Simpson
+    given-names: Katherine
+    email: katherine.simpson@northwestern.edu
+    affiliation: Northwestern University
+preferred-citation:
+  type: article
+  title: >-
+    Protocol for landmark-free alignment and cell-to-cell matching of
+    post-assay H&E with spatial transcriptomics
+  authors:
+    - family-names: Simpson
+      given-names: Katherine
+      affiliation: Northwestern University
+    - family-names: Chigurupati
+      given-names: Sasvat
+      affiliation: Northwestern University
+    - family-names: Walunas
+      given-names: Theresa
+      affiliation: Northwestern University
+    - family-names: Dulai
+      given-names: Parambir Singh
+      affiliation: Northwestern University
+  journal: STAR Protocols
+  # On publication, add: year, volume, issue, start, doi

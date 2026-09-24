@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data and outputs. Example datasets and runs are large and live on Zenodo;
+# the reference outputs are produced under data/ by tools/make_reference_outputs.py.
+data/
+sharp_out/
+*_reference_out/
+hovernext_results/
+*.zarr/
+*.tif
+*.tiff
+*.ndpi
+*.svs
+*.mrxs
+*.parquet
+*.h5
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
