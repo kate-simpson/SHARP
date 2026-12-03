@@ -429,7 +429,7 @@ def warp_centroids(
             f"none of the {int(valid.sum())} in-bounds centroids survived the "
             "warp: the transform maps the H&E away from the nuclear stain, so "
             "the registration has failed. Check qc_overlay_syn.png and the "
-            "translation seed before anything downstream (Troubleshooting 9)."
+            "translation seed before anything downstream (Troubleshooting 6)."
         )
     coms = ndimage.center_of_mass(
         np.ones_like(warped), labels=warped, index=ids_present

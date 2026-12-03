@@ -536,16 +536,16 @@ def run_pipeline(
 
         # Protocol step 15: which way any tissue mismatch runs. Near 1 when the
         # whole section was imaged and little was lost; above 1 when only part
-        # was profiled (harmless); well below ~0.6 when the H&E lost tissue the
-        # instrument imaged (harmful: Troubleshooting 7).
+        # was profiled (harmless); below ~0.8 when the H&E lost tissue the
+        # instrument imaged (harmful: Troubleshooting 4).
         coverage_ratio = None
         try:
             coverage_ratio = round(float(he_coverage_ratio(cosmx_dna, he.hematoxylin)), 3)
             prog.info(f"H&E tissue area / nuclear stain tissue area: {coverage_ratio:.2f}")
-            if coverage_ratio < 0.6:
+            if coverage_ratio < 0.8:
                 prog.info("WARNING: the H&E is missing tissue the instrument imaged; "
                           "a large absent region can defeat the rigid stage "
-                          "(Troubleshooting 7)")
+                          "(Troubleshooting 4)")
         except Exception as _e:
             prog.info(f"(tissue-area ratio not computed: {_e})")
 
