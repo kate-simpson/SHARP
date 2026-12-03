@@ -346,9 +346,8 @@ def _report_matching(prog, m, offsets, dist, diameter_source: str) -> None:
     prog.info(f"  nuclei matched 1:1  : {m.pct_1to1:.1f}% (all nuclei {m.pct_1to1_all:.1f}%)"
               "   expected > 80%")
     if m.n_cells:
-        prog.info(f"  cells with 1 nucleus: {m.pct_cells_1to1:.1f}% of {m.n_cells:,} cells; "
-                  f"ceiling {m.pct_cells_ceiling:.1f}% -> {m.pct_of_ceiling:.0f}% of ceiling"
-                  "   expected >= 80% of ceiling")
+        prog.info(f"  cells with 1 nucleus: {m.pct_cells_1to1:.1f}% of {m.n_cells:,} cells "
+                  f"({m.n_nuclei_in_footprint / m.n_cells:.2f} nuclei detected per cell)")
     if dist.n_pairs:
         target = ("platform nucleus centroids" if dist.reference == "nucleus" else
                   "platform whole-cell centroids, which overstates nucleus-to-nucleus")
