@@ -617,10 +617,11 @@ def run_pipeline(
                 f"WARNING: {_mp:.0f} MP canvas needs roughly {_need_gb:.0f} GB for "
                 f"SyN and may be killed for memory."
             )
-            prog.info(
-                f"         Only {_dna_mp / _mp:.0%} of it is CosMx; the rest is "
-                f"padding around the imaged region."
-            )
+            if _dna_mp / _mp < 0.95:
+                prog.info(
+                    f"         Only {_dna_mp / _mp:.0%} of it is the spatial transcriptomics "
+                    f"image; the rest is padding around the imaged region."
+                )
             prog.info(
                 f"         Consider work_mpp={_rec} (~{_need_gb * (config.work_mpp / _rec) ** 2:.0f} GB), "
                 f"or he_crop / use_tissue_mask=True to trim the canvas."
