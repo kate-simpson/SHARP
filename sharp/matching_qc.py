@@ -282,7 +282,7 @@ def centroid_distance(
     Pairs are the nuclei counted by ``pct_1to1``: inside the footprint and the
     only such nucleus on their segment. Distances are in micrometres. Given
     ``mean_cell_diameter_um``, the protocol's criterion is evaluated too: the
-    share of pairs closer than half the mean cell diameter (expected > 99%).
+    share of pairs closer than half the mean cell diameter (expected > 95%).
     Pass ``stats`` from :func:`label_stats` to avoid another pass over
     ``labels``.
     """

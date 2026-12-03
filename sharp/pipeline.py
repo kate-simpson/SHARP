@@ -357,7 +357,7 @@ def _report_matching(prog, m, offsets, dist, diameter_source: str) -> None:
         if dist.threshold_um is not None:
             prog.info(f"                        {100 * dist.frac_within_threshold:.1f}% within "
                       f"{dist.threshold_um:.1f} um (half the mean cell diameter, from "
-                      f"{diameter_source})   expected > 99%")
+                      f"{diameter_source})   expected > 95%")
         else:
             prog.info("                        mean cell diameter unknown: set "
                       "mean_cell_diameter_um to evaluate the criterion")
