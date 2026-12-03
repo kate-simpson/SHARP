@@ -334,7 +334,7 @@ def check_centroid_frame(
         )
     message = "; ".join(msgs)
     if warn and msgs:
-        warnings.warn(message + " (Troubleshooting 10).", stacklevel=2)
+        warnings.warn(message + ".", stacklevel=2)
     return CentroidFrameCheck(
         n_points=int(x.size), frac_on_tissue=round(frac_on, 4),
         extent_ratio_x=round(rx, 3), extent_ratio_y=round(ry, 3),
@@ -391,7 +391,7 @@ def warp_centroids(
         raise ValueError(
             f"none of the {valid.size} centroids falls inside the moving image "
             f"({Hm} x {Wm} px): check the coordinate frame and the orientation "
-            "(Troubleshooting 10)."
+            "(protocol step 29)."
         )
     vx, vy = hn_x_moving[valid], hn_y_moving[valid]
     vids = hovernext["hovernext_id"].values[valid]

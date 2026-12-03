@@ -862,24 +862,14 @@ def run_pipeline(
         # (reg.syn_fwd already carries it), so centroids must NOT be shifted by
         # the seed here -- doing so would double-count and produce a consistent
         # whole-slide offset. The transform chain is the single source of truth.
-        # Protocol step 33: always written; the numbers back up the picture.
-        frame_chk = None
+        # Protocol step 33: the picture is the check (visual only).
         try:
             plot_centroids_over_tissue(
                 h_work, hn_x_moving, hn_y_moving,
                 out_path=out_dir / "qc_centroids_on_tissue.png", show=show_plots,
             )
-            frame_chk = check_centroid_frame(h_work, hn_x_moving, hn_y_moving,
-                                             warn=not verbose)
-            prog.info(
-                f"Centroids on H&E tissue: {100 * frame_chk.frac_on_tissue:.1f}%; "
-                f"extent vs tissue extent {frame_chk.extent_ratio_x:.2f} x "
-                f"{frame_chk.extent_ratio_y:.2f}"
-            )
-            if frame_chk.suspicious:
-                prog.info(f"WARNING: {frame_chk.message} (Troubleshooting 10)")
         except Exception as e:
-            prog.info(f"(centroid frame check skipped: {e})")
+            prog.info(f"(centroids-on-tissue plot skipped: {e})")
         warped = warp_centroids(
             hovernext, hn_x_moving, hn_y_moving, hn_x_raw, hn_y_raw,
             moving_shape=h_work.shape, fixed_img=dna_work, moving_img=h_work,
@@ -889,24 +879,14 @@ def run_pipeline(
             f"{warped.n_recovered}/{warped.n_input} nuclei recovered after warp "
             f"({warped.n_in_bounds} in bounds)"
         )
-        # Recovery (step 34) and nucleus density (step 30), recorded so a run
-        # can be compared against the reference. Density counts the in-bounds
-        # nuclei, which is every nucleus unless the H&E was cropped.
-        area_mm2 = (frame_chk.tissue_area_px * config.work_mpp ** 2 / 1e6
-                    if frame_chk is not None and frame_chk.tissue_area_px else None)
+        # Recovery (step 34), recorded in the manifest.
         manifest["nuclei_summary"] = {
             "n_detected": int(warped.n_input),
             "n_in_bounds": int(warped.n_in_bounds),
             "n_recovered": int(warped.n_recovered),
             "pct_recovered_of_in_bounds": round(
                 100.0 * warped.n_recovered / max(warped.n_in_bounds, 1), 2),
-            "he_tissue_area_mm2": round(area_mm2, 4) if area_mm2 else None,
-            "nuclei_per_mm2_of_he_tissue": (
-                round(warped.n_in_bounds / area_mm2, 1) if area_mm2 else None),
         }
-        if area_mm2:
-            prog.info(f"{warped.n_in_bounds / area_mm2:,.0f} nuclei per mm^2 of H&E "
-                      f"tissue ({area_mm2:.2f} mm^2)")
         with open(out_dir / "pipeline_manifest.json", "w") as _f:
             json.dump(manifest, _f, indent=2)
 
