@@ -496,7 +496,10 @@ def run_pipeline(
         if getattr(he, "rgb_is_preview", False):
             prog.info(
                 "Large single-level H&E: RGB downsampled to working resolution "
-                "before stain deconvolution to bound memory"
+                "before stain deconvolution to bound memory. Loading it can still "
+                "need a lot of memory (about 72 GB peak on the largest CosMx "
+                "example, well above the deformable-stage estimate); a pyramidal "
+                "OME-TIFF needs much less."
             )
         prog.info(
             f"H&E level {he.level_used} (src mpp {he.src_mpp:.4f}); "
