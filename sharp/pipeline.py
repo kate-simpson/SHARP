@@ -366,7 +366,7 @@ def _report_matching(prog, m, offsets, dist, diameter_source: str) -> None:
         + (f"/{r.pct_cells_1to1:.1f}%" if pd.notna(r.pct_cells_1to1) else "")
         for r in offsets.itertuples()
     )
-    prog.info(f"  induced offset, 1:1 nuclei/cells: {series}   expected: substantial fall by 10 um")
+    prog.info(f"  induced offset, 1:1 nuclei/cells: {series}   expected: substantial fall by 5 um")
 
 
 def run_pipeline(
