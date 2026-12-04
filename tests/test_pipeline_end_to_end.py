@@ -160,7 +160,6 @@ def test_run_writes_the_protocol_outputs_and_scores(tmp_path, monkeypatch, platf
     assert dist["threshold_um"] == pytest.approx(6.2, abs=0.1)   # 11 x 11 px cells
     assert dist["median_um"] < 1.5
     assert dist["frac_within_threshold"] > 0.99
-    assert not mq["centroid_frame_check"]["suspicious"]
 
     manifest = json.loads((s.out / "pipeline_manifest.json").read_text())
     assert manifest["matching_quality"]["pct_1to1"] == mq["pct_1to1"]

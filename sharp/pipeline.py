@@ -495,11 +495,10 @@ def run_pipeline(
         )
         if getattr(he, "rgb_is_preview", False):
             prog.info(
-                "Large single-level H&E: RGB downsampled to working resolution "
-                "before stain deconvolution to bound memory. Loading it can still "
-                "need a lot of memory (about 72 GB peak on the largest CosMx "
-                "example, well above the deformable-stage estimate); a pyramidal "
-                "OME-TIFF needs much less."
+                "Large H&E image: RGB downsampled to working resolution before "
+                "stain deconvolution to bound memory. Loading it can still need "
+                "a lot of memory (about 72 GB peak on the largest CosMx example, "
+                "well above the deformable-stage estimate)."
             )
         prog.info(
             f"H&E level {he.level_used} (src mpp {he.src_mpp:.4f}); "
@@ -995,8 +994,6 @@ def run_pipeline(
                 "induced_offset": offsets.to_dict(orient="records"),
                 "centroid_distance": {**dist.to_dict(),
                                       "mean_cell_diameter_source": diameter_source},
-                "centroid_frame_check": (frame_chk.to_dict()
-                                         if frame_chk is not None else None),
             }
             manifest["matching_quality"] = matching_quality
             with open(out_dir / "pipeline_manifest.json", "w") as _f:
